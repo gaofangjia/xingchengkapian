@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行程卡片生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>行程卡片生成器</h1>
+        <div id="form-container">
+            <h2>输入行程信息</h2>
+            <form id="trip-form">
+                <label for="trip-type">出行方式:</label>
+                <select id="trip-type" name="trip-type">
+                    <option value="train">火车</option>
+                    <option value="plane">飞机</option>
+                    <option value="car">汽车</option>
+                </select>
+
+                <label for="name">姓名:</label>
+                <input type="text" id="name" name="name" placeholder="请输入姓名">
+
+                <label for="departure-city">出发城市:</label>
+                <input type="text" id="departure-city" name="departure-city" placeholder="例如：北京">
+
+                <label for="arrival-city">到达城市:</label>
+                <input type="text" id="arrival-city" name="arrival-city" placeholder="例如：上海">
+
+                <label for="departure-datetime">出发时间:</label>
+                <input type="datetime-local" id="departure-datetime" name="departure-datetime">
+
+                <label for="arrival-datetime">到达时间:</label>
+                <input type="datetime-local" id="arrival-datetime" name="arrival-datetime">
+
+                <label for="trip-number">车次/航班号:</label>
+                <input type="text" id="trip-number" name="trip-number" placeholder="例如：G1次">
+
+                <label for="seat-number">座位号:</label>
+                <input type="text" id="seat-number" name="seat-number" placeholder="例如：01车01A号">
+            </form>
+        </div>
+
+        <div id="card-container">
+            <h2>行程卡片预览</h2>
+            <div id="trip-card">
+                <div class="card-header">
+                    <span id="card-trip-type-icon"></span>
+                    <h3 id="card-trip-type-text">行程信息</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>乘客:</strong> <span id="card-name"></span></p>
+                    <div class="route">
+                        <div class="city">
+                            <span class="city-name" id="card-departure-city"></span>
+                            <span class="datetime" id="card-departure-datetime"></span>
+                        </div>
+                        <div class="arrow">
+                            <span id="card-trip-number"></span> &rarr;
+                        </div>
+                        <div class="city">
+                            <span class="city-name" id="card-arrival-city"></span>
+                            <span class="datetime" id="card-arrival-datetime"></span>
+                        </div>
+                    </div>
+                    <p><strong>座位:</strong> <span id="card-seat-number"></span></p>
+                </div>
+                <div class="card-footer">
+                    <p>祝您旅途愉快！</p>
+                </div>
+            </div>
+            <button id="download-btn">保存为图片</button>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
